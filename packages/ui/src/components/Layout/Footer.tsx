@@ -1,13 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { createEmbeddedPaneUrl, getAppliedHostTheme, getHostThemeLabel } from '@/utils/host-theme';
 
 async function copyText(text: string): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return;
-  } catch (error) {
-    console.warn('[Overture] Async clipboard unavailable, falling back to selection copy:', error);
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch (error) {
+      console.warn('[Overture] Async clipboard write failed, falling back to selection copy:', error);
+    }
   }
 
   const textarea = document.createElement('textarea');
@@ -36,6 +38,15 @@ export function Footer() {
       ? 'Copy failed'
       : 'Copy pane URL';
 
+  useEffect(() => {
+    if (copyStatus === 'idle') {
+      return undefined;
+    }
+
+    const timer = window.setTimeout(() => setCopyStatus('idle'), 1800);
+    return () => window.clearTimeout(timer);
+  }, [copyStatus]);
+
   const handleCopyPaneUrl = async () => {
     const paneUrl = createEmbeddedPaneUrl(hostTheme);
 
@@ -45,8 +56,6 @@ export function Footer() {
     } catch (error) {
       console.error('[Overture] Failed to copy embedded pane URL:', error);
       setCopyStatus('failed');
-    } finally {
-      window.setTimeout(() => setCopyStatus('idle'), 1800);
     }
   };
 

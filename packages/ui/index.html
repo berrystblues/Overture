@@ -54,7 +54,7 @@
 
         const colorScheme = host === 'overture' ? 'dark' : scheme === 'system' ? 'light dark' : scheme;
         document.documentElement.style.colorScheme = colorScheme;
-        document.querySelector('meta[name="color-scheme"]').content = colorScheme;
+        document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', colorScheme);
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
