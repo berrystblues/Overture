@@ -3,10 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Keep this preload host/scheme parsing in sync with src/utils/host-theme.ts.
+      // It is duplicated here intentionally so the correct theme applies before React boots.
+      {
+        const hostAliases = {
+          anthropic: 'claude',
+          claude: 'claude',
+          'claude-desktop': 'claude',
+          chatgpt: 'chatgpt',
+          openai: 'chatgpt',
+          codex: 'codex',
+          'openai-codex': 'codex',
+          overture: 'overture',
+        };
+        const hostStorageKey = 'overture.embeddedHost';
+        const schemeStorageKey = 'overture.embeddedColorScheme';
+        const params = new URLSearchParams(window.location.search);
+        const explicitHost = params.get('host') ?? params.get('overtureHost') ?? params.get('overture-host') ?? params.get('theme');
+        const explicitScheme = params.get('scheme') ?? params.get('colorScheme') ?? params.get('color-scheme');
+        const readStoredValue = (key) => {
+          try {
+            return window.localStorage.getItem(key);
+          } catch {
+            return null;
+          }
+        };
+        const writeStoredValue = (key, value) => {
+          try {
+            window.localStorage.setItem(key, value);
+          } catch {}
+        };
+        const normalizeHost = (value) => hostAliases[String(value || '').trim().toLowerCase()] ?? 'overture';
+        const normalizeScheme = (value) => value === 'light' || value === 'dark' ? value : 'system';
+        const host = explicitHost ? normalizeHost(explicitHost) : 'overture';
+        const scheme = explicitScheme
+          ? normalizeScheme(explicitScheme)
+          : explicitHost
+            ? 'system'
+            : normalizeScheme(readStoredValue(schemeStorageKey));
+
+        if (explicitHost) {
+          writeStoredValue(hostStorageKey, host);
+        }
+        if (explicitScheme) {
+          writeStoredValue(schemeStorageKey, scheme);
+        }
+
+        document.documentElement.dataset.overtureHost = host;
+        if (scheme === 'system') {
+          delete document.documentElement.dataset.overtureScheme;
+        } else {
+          document.documentElement.dataset.overtureScheme = scheme;
+        }
+
+        const colorScheme = host === 'overture' ? 'dark' : scheme === 'system' ? 'light dark' : scheme;
+        document.documentElement.style.colorScheme = colorScheme;
+        document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', colorScheme);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Overture - AI Agent Plan Visualizer</title>
-    <script type="module" crossorigin src="/assets/index-CnRRiWVT.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DTPAMidB.css">
+    <script type="module" crossorigin src="/assets/index-BzPY5HGF.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B3xKc9K4.css">
   </head>
   <body>
     <div id="root"></div>
