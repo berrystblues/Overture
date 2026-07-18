@@ -5,6 +5,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="color-scheme" content="light dark" />
     <script>
+      // Keep this preload host/scheme parsing in sync with src/utils/host-theme.ts.
+      // It is duplicated here intentionally so the correct theme applies before React boots.
       {
         const hostAliases = {
           anthropic: 'claude',
