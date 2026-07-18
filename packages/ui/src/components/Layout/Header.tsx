@@ -45,29 +45,29 @@ export function Header() {
 
   return (
     <div className="flex flex-col">
-      <header className="h-14 border-b border-border bg-surface/50 backdrop-blur-sm flex items-center justify-between px-4">
-        <div className="flex items-center gap-3">
+      <header className="h-14 border-b border-border bg-surface/50 backdrop-blur-sm flex items-center justify-between gap-3 px-3 sm:px-4">
+        <div className="flex min-w-0 items-center gap-3">
           {/* Logo */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-blue to-accent-purple flex items-center justify-center">
               <Zap className="w-4 h-4 text-white" />
             </div>
-            <span className="font-semibold text-text-primary">Overture</span>
+            <span className="hidden font-semibold text-text-primary sm:inline">Overture</span>
           </div>
 
           {/* Plan title */}
           {plan && (
             <>
-              <div className="w-px h-6 bg-border" />
-              <span className="text-text-secondary text-sm">{plan.title}</span>
+              <div className="hidden h-6 w-px shrink-0 bg-border sm:block" />
+              <span className="truncate text-sm text-text-secondary">{plan.title}</span>
             </>
           )}
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           {/* Progress bar - show during executing or paused */}
           {plan && (plan.status === 'executing' || plan.status === 'paused') && (
-            <div className="flex items-center gap-2">
+            <div className="hidden items-center gap-2 sm:flex">
               <span className="text-xs text-text-muted">
                 {completedCount}/{totalCount}
               </span>
@@ -107,7 +107,7 @@ export function Header() {
           {/* Plan status badge */}
           {plan && (
             <div
-              className={`px-2 py-1 rounded-full text-xs font-medium ${
+              className={`hidden rounded-full px-2 py-1 text-xs font-medium sm:block ${
                 plan.status === 'streaming'
                   ? 'bg-accent-yellow/10 text-accent-yellow'
                   : plan.status === 'ready'
@@ -172,12 +172,12 @@ export function Header() {
             {isConnected ? (
               <>
                 <Wifi className="w-4 h-4 text-accent-green" />
-                <span className="text-xs text-accent-green">Connected</span>
+                <span className="hidden text-xs text-accent-green sm:inline">Connected</span>
               </>
             ) : (
               <>
                 <WifiOff className="w-4 h-4 text-text-muted" />
-                <span className="text-xs text-text-muted">Disconnected</span>
+                <span className="hidden text-xs text-text-muted sm:inline">Disconnected</span>
               </>
             )}
           </div>

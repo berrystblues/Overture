@@ -10,6 +10,7 @@ export default {
         canvas: 'var(--color-canvas)',
         surface: 'var(--color-surface)',
         'surface-raised': 'var(--color-surface-raised)',
+        'surface-overlay': 'var(--color-surface-overlay)',
         border: 'var(--color-border)',
         'border-subtle': 'var(--color-border-subtle)',
         'text-primary': 'var(--color-text-primary)',

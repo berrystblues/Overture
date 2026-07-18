@@ -179,6 +179,20 @@ Create `.vscode/mcp.json` in your project root:
 }
 ```
 
+### Claude Desktop, ChatGPT, and Codex desktop browser panes
+
+Overture can also be opened directly in desktop app browser panes after the MCP server is running. Use the host theme query parameter so the UI adapts its palette, native controls, and scrollbars to the surrounding app:
+
+| Host app | Browser pane URL |
+| --- | --- |
+| Claude Desktop | `http://localhost:3031/?host=claude` |
+| ChatGPT desktop | `http://localhost:3031/?host=chatgpt` |
+| Codex desktop | `http://localhost:3031/?host=codex` |
+
+Add `&scheme=light` or `&scheme=dark` to pin a color scheme. Without it, the pane follows the macOS color scheme where the embedded browser exposes it.
+
+The selected host and color scheme are remembered in the pane's local storage, so reloads keep the same desktop-app presentation. Embedded panes also show a compact **Copy pane URL** action in the footer for handing the current view back to the agent chat.
+
 > **Note:** GitHub Copilot MCP requires VS Code 1.99+ and uses `servers` instead of `mcpServers`.
 
 ### Sixth AI (VS Code Extension)
