@@ -71,14 +71,14 @@
   --color-border-subtle: #666666;
   --color-text-primary: #ececec;
   --color-text-secondary: #c5c5d2;
-  --color-text-muted: #8e8ea0;
+  --color-text-muted: #a6a6b6;
   --color-accent-blue: #66a3ff;
   --color-accent-green: #19c37d;
   --color-accent-yellow: #f0b84f;
   --color-accent-red: #ff6b6b;
   --color-accent-purple: #ab68ff;
   --color-accent-orange: #ff9f43;
-  --color-status-pending: #8e8ea0;
+  --color-status-pending: #a6a6b6;
   --color-status-active: #f0b84f;
   --color-status-completed: #19c37d;
   --color-status-failed: #ff6b6b;

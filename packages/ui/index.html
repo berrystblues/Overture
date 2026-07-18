@@ -37,8 +37,12 @@
         };
         const normalizeHost = (value) => hostAliases[String(value || '').trim().toLowerCase()] ?? 'overture';
         const normalizeScheme = (value) => value === 'light' || value === 'dark' ? value : 'system';
-        const host = explicitHost ? normalizeHost(explicitHost) : normalizeHost(readStoredValue(hostStorageKey));
-        const scheme = explicitScheme ? normalizeScheme(explicitScheme) : normalizeScheme(readStoredValue(schemeStorageKey));
+        const host = explicitHost ? normalizeHost(explicitHost) : 'overture';
+        const scheme = explicitScheme
+          ? normalizeScheme(explicitScheme)
+          : explicitHost
+            ? 'system'
+            : normalizeScheme(readStoredValue(schemeStorageKey));
 
         if (explicitHost) {
           writeStoredValue(hostStorageKey, host);

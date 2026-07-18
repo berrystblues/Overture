@@ -106,6 +106,19 @@ export function Footer() {
             <button
               type="button"
               onClick={handleCopyPaneUrl}
+              className="inline-flex shrink-0 items-center justify-center rounded-full border border-border bg-surface-raised p-1.5 text-text-secondary transition-colors hover:border-border-subtle hover:bg-surface-overlay hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-blue/50 md:hidden"
+              aria-label={`${copyLabel} for ${hostThemeLabel}`}
+              title={`Copy ${hostThemeLabel} pane URL`}
+            >
+              {copyStatus === 'copied' ? (
+                <Check className="h-3.5 w-3.5 text-accent-green" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={handleCopyPaneUrl}
               className="hidden shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface-raised px-2 py-0.5 text-text-secondary transition-colors hover:border-border-subtle hover:bg-surface-overlay hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-blue/50 md:inline-flex"
               title={`Copy ${hostThemeLabel} pane URL`}
             >

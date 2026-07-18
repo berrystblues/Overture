@@ -80,7 +80,7 @@ function resolveHostFromParams(params: URLSearchParams): OvertureHostTheme {
     return host;
   }
 
-  return normalizeHostTheme(readStoredValue(HOST_STORAGE_KEY));
+  return 'overture';
 }
 
 function resolveSchemeFromParams(params: URLSearchParams): OvertureColorScheme {
@@ -93,6 +93,10 @@ function resolveSchemeFromParams(params: URLSearchParams): OvertureColorScheme {
     const scheme = normalizeColorScheme(explicitScheme);
     writeStoredValue(SCHEME_STORAGE_KEY, scheme);
     return scheme;
+  }
+
+  if (params.has('host') || params.has('overtureHost') || params.has('overture-host') || params.has('theme')) {
+    return 'system';
   }
 
   return normalizeColorScheme(readStoredValue(SCHEME_STORAGE_KEY));
@@ -141,15 +145,9 @@ export function createEmbeddedPaneUrl(host = getAppliedHostTheme(), scheme = get
   url.searchParams.delete('overture-host');
   url.searchParams.delete('theme');
 
-  if (scheme === 'system') {
-    url.searchParams.delete('scheme');
-    url.searchParams.delete('colorScheme');
-    url.searchParams.delete('color-scheme');
-  } else {
-    url.searchParams.set('scheme', scheme);
-    url.searchParams.delete('colorScheme');
-    url.searchParams.delete('color-scheme');
-  }
+  url.searchParams.set('scheme', scheme);
+  url.searchParams.delete('colorScheme');
+  url.searchParams.delete('color-scheme');
 
   return url.toString();
 }

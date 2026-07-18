@@ -168,7 +168,11 @@ export function Header() {
           </button>
 
           {/* Connection status */}
-          <div className="flex items-center gap-1.5">
+          <div
+            className="flex items-center gap-1.5"
+            role="status"
+            aria-label={isConnected ? 'Connected' : 'Disconnected'}
+          >
             {isConnected ? (
               <>
                 <Wifi className="w-4 h-4 text-accent-green" />
