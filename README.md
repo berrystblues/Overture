@@ -191,7 +191,7 @@ Overture can also be opened directly in desktop app browser panes after the MCP 
 
 Add `&scheme=light` or `&scheme=dark` to pin a color scheme. Without it, the pane follows the system color scheme when the embedded browser exposes it.
 
-The selected color scheme is remembered in the pane's local storage, and shared pane URLs encode the current host and scheme so they reproduce the same presentation in another chat. Embedded panes also show a compact **Copy pane URL** action in the footer for handing the current view back to the agent chat, including narrow panes.
+The selected color scheme is remembered in the pane's local storage, and shared pane URLs encode the current host and scheme so they reproduce the same presentation in another chat. Embedded panes also show a **Copy pane URL** action in the footer for handing the current view back to the agent chat, with an icon-only control in narrow panes and a labeled button at wider widths.
 
 > **Note:** GitHub Copilot MCP requires VS Code 1.99+ and uses `servers` instead of `mcpServers`.
 
