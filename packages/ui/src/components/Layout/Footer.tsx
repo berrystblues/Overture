@@ -17,11 +17,15 @@ async function copyText(text: string): Promise<void> {
   textarea.setAttribute('readonly', '');
   textarea.style.position = 'fixed';
   textarea.style.left = '-9999px';
-  document.body.appendChild(textarea);
-  textarea.select();
+  let didCopy = false;
 
-  const didCopy = document.execCommand('copy');
-  textarea.remove();
+  try {
+    document.body.appendChild(textarea);
+    textarea.select();
+    didCopy = document.execCommand('copy');
+  } finally {
+    textarea.remove();
+  }
 
   if (!didCopy) {
     throw new Error('Fallback clipboard copy failed');
