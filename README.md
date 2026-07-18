@@ -189,7 +189,7 @@ Overture can also be opened directly in desktop app browser panes after the MCP 
 | ChatGPT desktop | `http://localhost:3031/?host=chatgpt` |
 | Codex desktop | `http://localhost:3031/?host=codex` |
 
-Add `&scheme=light` or `&scheme=dark` to pin a color scheme. Without it, the pane follows the macOS color scheme where the embedded browser exposes it.
+Add `&scheme=light` or `&scheme=dark` to pin a color scheme. Without it, the pane follows the system color scheme when the embedded browser exposes it.
 
 The selected host and color scheme are remembered in the pane's local storage, so reloads keep the same desktop-app presentation. Embedded panes also show a compact **Copy pane URL** action in the footer for handing the current view back to the agent chat.
 
